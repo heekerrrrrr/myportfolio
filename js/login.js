@@ -55,7 +55,7 @@ form.addEventListener('submit', async function(e) {
         // 4. Redirect to your existing dashboard
         message.textContent = 'Login successful!';
 
-        window.location.href = 'admin_dashboard.html';
+        window.location.href = './admin_dashboard.html';
 
     } catch (err) {
         console.error(err);
