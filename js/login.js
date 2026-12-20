@@ -1,57 +1,66 @@
 
 import { supabase } from './supabase.js';
 
-const loginForm = document.getElementById('loginForm');
+const form = document.getElementById('loginForm');
 const message = document.getElementById('message');
 
-loginForm.addEventListener('submit', async (e) => {
+form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
 
-    message.textContent = 'Logging in...';
+    message.textContent = 'Checking login...';
 
     try {
-        // Step 1: Authenticate user
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+        // 1. Authenticate with Supabase
+        const { data, error } =
+            await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
 
         if (error) {
-            message.textContent = error.message;
+            message.textContent = 'Invalid login credentials.';
             return;
         }
 
-        // Step 2: Check administrator authorization
-        const { data: admin, error: adminError } = await supabase
-            .from('admins')
-            .select('id')
-            .eq('id', data.user.id)
-            .maybeSingle();
+        // 2. Check administrator authorization
+        const { data: admin, error: adminError } =
+            await supabase
+                .from('admin_users')
+                .select('user_id')
+                .eq('user_id', data.user.id)
+                .maybeSingle();
 
         if (adminError) {
-            console.error(adminError);
+            console.error('Admin check error:', adminError);
+
             await supabase.auth.signOut();
-            message.textContent = 'Unable to verify admin access.';
+
+            message.textContent =
+                'Unable to verify administrator access.';
             return;
         }
 
-        // Step 3: Reject non-admin users
+        // 3. Reject non-administrators
         if (!admin) {
             await supabase.auth.signOut();
-            message.textContent = 'You are not authorized as an admin.';
+
+            message.textContent =
+                'Access denied. Administrator only.';
             return;
         }
 
-        // Step 4: Redirect authorized admin
-        message.textContent = 'Login successful! Redirecting...';
+        // 4. Redirect to your existing dashboard
+        message.textContent = 'Login successful!';
 
         window.location.href = './admin_dashboard.html';
 
-    } catch (error) {
-        console.error(error);
-        message.textContent = 'Something went wrong. Please try again.';
+    } catch (err) {
+        console.error(err);
+        message.textContent =
+            'Something went wrong. Please try again.';
     }
 });
+
