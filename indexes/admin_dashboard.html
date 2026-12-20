@@ -5,58 +5,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="stylesheet.css">
+
+    <link rel="stylesheet" href="../stylesheet.css">
 </head>
 
-<body style="display: none;">
+<body>
 
-    <h1>WELCOME ADMIN JOMAR!</h1>
+    <h1>ADMIN DASHBOARD</h1>
 
-    <button id="logoutBtn">Logout</button>
+    <h2>Welcome, Administrator!</h2>
 
-    <h2>Add Projects</h2>
-    <div class="project_div">
-    </div>
+    <p>Logged in as: <span id="adminEmail"></span></p>
 
-    <h2>Add Skills</h2>
-    <div class="skills_div">
-    </div>
+    <section class="cards">
 
-    <script type="module">
-        import { supabase } from './supabase.js';
+        <div>
+            <h3>Manage Projects</h3>
+            <p>View and manage your portfolio projects.</p>
+        </div>
 
-        async function checkAdmin() {
-            const { data: { session }, error } =
-                await supabase.auth.getSession();
+        <div>
+            <h3>Manage Skills</h3>
+            <p>Update your skills and programming languages.</p>
+        </div>
 
-            if (error || !session) {
-                window.location.replace('./login.html');
-                return;
-            }
+        <div>
+            <h3>Manage About Me</h3>
+            <p>Update your personal information.</p>
+        </div>
 
-            const { data: admin, error: adminError } = await supabase
-                .from('admins')
-                .select('id')
-                .eq('id', session.user.id)
-                .maybeSingle();
+    </section>
 
-            if (adminError || !admin) {
-                await supabase.auth.signOut();
-                window.location.replace('./login.html');
-                return;
-            }
+    <button id="logoutButton">Logout</button>
 
-            document.body.style.display = 'block';
-        }
-
-        checkAdmin();
-
-        document.getElementById('logoutBtn')
-            .addEventListener('click', async () => {
-                await supabase.auth.signOut();
-                window.location.replace('./login.html');
-            });
-    </script>
+    <script type="module" src="../js/dashboard.js"></script>
 
 </body>
 </html>
