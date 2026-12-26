@@ -27,7 +27,7 @@ function searchWebsite() {
     searchResults.replaceChildren();
 
     if (!keyword) {
-        searchResults.textContent = "Please enter a search term.";
+        searchResults.textContent = "Jomar Lingatong";
         return;
     }
 
