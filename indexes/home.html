@@ -1,53 +1,53 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>
-            Home page
-        </title>
-        <link rel="stylesheet" href="stylesheet.css">
+        <meta name="description"
+            content="Welcome to our official website. Explore our services and information.">
+
+        <meta name="robots" content="index, follow">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>My Official Website</title>
+        <link rel="stylesheet" href="../css/home.css">
+        
     </head>
+  
     <body>
-        <h1>
-            MY PORTFOLIO
-        </h1>
-        <h2>
             <a href="login.html" class="admin_login">
                 Admin login
             </a>
-        </h2>
-        <h2>
-            Frontend Developer
-        </h2>
-        <p>
-            I am an aspiring developer passionate about 
-            creating websites, applications, and games that
-             are creative, interactive, and user-friendly.
+        <h1 class="myportfolio">
+            MY PORTFOLIO
+        </h1>
+        <p class="portfoliodescription">
+            <br> This website showcases my skills, knowledge, projects,
+            and<br> experiences in web development and technology.
+             
         </p>
-        <section class="cards">
-            <div>
-                <h3>
-                    <p>
-                       <a href="aboutme.html"> ABOUT ME </a>
-                    </p>
-                </h3>
-            </div>
-            <div>
-                <h3>
-                    <p>
-                       <a href="skills.html"> SKILLS </a>
-                    </p>
-                </h3>
-            </div>
-            <div>
-                <h3>
-                    <p>
-                       <a href="myprojects.html"> MY PROJECTS </a>
-                    </p>
-                </h3>
-            </div>
+
+        <!-- NEW: WEBSITE SEARCH -->
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search my portfolio..."
+            >
+            <button id="searchButton">Search</button>
+            <div id="searchResults"></div>
         </section>
+        <!-- END SEARCH -->
 
-    </body>    
+           
 
+        <div class="flex_buttons">
+            <a href="aboutme.html" class="aboutme"> ABOUT ME </a>
+            <a href="skills.html" class="skills"> SKILLS </a>
+            <a href="myprojects.html" class="myprojects"> MY PROJECTS </a>
+        </div>
 
+        <!-- NEW: SEARCH JAVASCRIPT -->
+        <script src="js/search.js"></script>
+
+    </body>
 </html>
